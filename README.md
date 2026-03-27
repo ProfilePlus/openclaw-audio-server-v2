@@ -1,6 +1,6 @@
-# OpenClaw Audio Server V2 Prototype
+# OpenClaw Audio Server V2
 
-This is a minimal FastAPI scaffold for the host-side `19090` voice service described in the OpenClaw voice architecture task.
+Host-side FastAPI voice service for the OpenClaw `19090` boundary.
 
 Current scope:
 
@@ -10,16 +10,27 @@ Current scope:
 - provide pluggable STT and TTS routes for smoke testing
 - normalize uploaded audio into STT-friendly mono `16kHz` wav via `ffmpeg`
 
-Not implemented yet:
+Still intentionally out of scope:
 
 - real faster-whisper fallback
 - clone registry jobs
 
+## Highlights
+
+- OpenAI-shaped HTTP surface for `GET /v1/models`, `POST /audio/transcriptions`, and `POST /audio/speech`
+- Stable logical model and voice IDs for VM-side cutover
+- `ffmpeg`-backed audio normalization into mono `16kHz` wav for STT
+- Optional SenseVoice STT and CosyVoice TTS backends behind the same host contract
+- Channel-shaped smoke scripts for Feishu and QQ
+- Windows host bring-up, restart, and scheduled-task helpers
+
 ## Layout
 
 ```text
-tools/openclaw-audio-server-v2/
+openclaw-audio-server-v2/
   config/
+  scripts/
+  tests/
   requirements.txt
   voice_service_v2/
 ```
@@ -27,7 +38,6 @@ tools/openclaw-audio-server-v2/
 ## Quick Start
 
 ```bash
-cd tools/openclaw-audio-server-v2
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -68,11 +78,11 @@ curl http://127.0.0.1:19090/health
 curl -H "Authorization: Bearer dev-openclaw-audio-key" http://127.0.0.1:19090/v1/models
 ```
 
-The current default `POST /audio/speech` implementation still uses the stub backend unless you explicitly set `VOICE_SERVICE_TTS_BACKEND=cosyvoice`.
+The default `POST /audio/speech` route still uses the stub backend unless you explicitly set `VOICE_SERVICE_TTS_BACKEND=cosyvoice`.
 
 The prototype now creates a repo-local temp directory for backend media work by default:
 
-- `tools/openclaw-audio-server-v2/.runtime/tmp`
+- `.runtime/tmp`
 
 The transcription route now decodes uploads through `ffmpeg` and normalizes them to mono `16kHz` PCM wav before handing audio to the STT backend. Decode failures return `422`, while a missing `ffmpeg` runtime returns `503`.
 
@@ -133,8 +143,8 @@ The CosyVoice route now uses a py310 helper subprocess instead of importing Cosy
 Default helper assumptions:
 
 - `COSYVOICE_MODEL_DIR=iic/CosyVoice-300M-SFT`
-- `COSYVOICE_HELPER_PYTHON=tools/openclaw-audio-server-v2/.runtime/cosyvoice-py310/Scripts/python.exe`
-- `COSYVOICE_REPO_DIR=tools/openclaw-audio-server-v2/.runtime/vendor/CosyVoice`
+- `COSYVOICE_HELPER_PYTHON=.runtime/cosyvoice-py310/Scripts/python.exe`
+- `COSYVOICE_REPO_DIR=.runtime/vendor/CosyVoice`
 
 The bundled preset voices now map to real SFT speakers:
 
@@ -185,9 +195,9 @@ Current smoke profile defaults:
 
 VM cutover references:
 
-- [OPENCLAW_VM_CUTOVER.md](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\OPENCLAW_VM_CUTOVER.md)
-- [host-service.env.sample](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\config\host-service.env.sample)
-- [openclaw-channel-smoke-matrix.sample.json](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\config\openclaw-channel-smoke-matrix.sample.json)
+- [OPENCLAW_VM_CUTOVER.md](./OPENCLAW_VM_CUTOVER.md)
+- [config/host-service.env.sample](./config/host-service.env.sample)
+- [config/openclaw-channel-smoke-matrix.sample.json](./config/openclaw-channel-smoke-matrix.sample.json)
 
 If you have a real OpenClaw config JSON from the VM, you can validate it against the cutover contract before patching:
 
@@ -214,3 +224,14 @@ $env:OPENCLAW_AUDIO_API_KEY = "your-live-audio-key"
 ```
 
 The scheduled task uses the persisted user-scope `OPENCLAW_AUDIO_API_KEY` / `VOICE_SERVICE_API_KEY` values and relaunches the V2 host service at logon.
+
+## Initial Release
+
+The first standalone release focuses on making the host boundary reproducible and easy to validate:
+
+- stable OpenClaw-facing model and voice aliases
+- smoke coverage for host-only STT/TTS and channel-shaped output expectations
+- a cutover validator that compares real VM config against the expected `19090` contract
+- host operation scripts for start, stop, restart, and Windows scheduled-task persistence
+
+See [CHANGELOG.md](./CHANGELOG.md) for the release summary that matches the first standalone tag.

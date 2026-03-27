@@ -33,7 +33,7 @@ These defaults intentionally preserve the existing architecture boundary:
 
 ## Minimal VM Config Targets
 
-Use the sample matrix in [openclaw-channel-smoke-matrix.sample.json](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\config\openclaw-channel-smoke-matrix.sample.json) as the validation reference.
+Use the sample matrix in [config/openclaw-channel-smoke-matrix.sample.json](./config/openclaw-channel-smoke-matrix.sample.json) as the validation reference.
 
 If you already have the real OpenClaw config JSON exported from the VM, validate it directly before patching by running:
 
@@ -65,7 +65,7 @@ At minimum, make sure the live OpenClaw config matches these logical values:
 
 ## Host-Side Bringup
 
-1. Apply the sample env from [host-service.env.sample](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\config\host-service.env.sample) or merge the same keys into your real host startup method.
+1. Apply the sample env from [config/host-service.env.sample](./config/host-service.env.sample) or merge the same keys into your real host startup method.
 2. Start the host service on `19090`.
 3. Verify:
    - `GET /health`
@@ -81,7 +81,7 @@ $env:OPENCLAW_AUDIO_API_KEY = "your-live-audio-key"
 .\scripts\restart_host_service_v2.ps1
 ```
 
-That creates a logon-triggered scheduled task which relaunches `tools/openclaw-audio-server-v2` on `19090` with the same V2 settings used by the current cutover.
+That creates a logon-triggered scheduled task which relaunches this repo on `19090` with the same V2 settings used by the current cutover.
 
 ## Pre-Cutover Smoke
 
@@ -94,8 +94,8 @@ python .\scripts\run_channel_smoke.py qqbot --backend cosyvoice
 
 Expected artifacts:
 
-- Feishu: [feishu-speech-smoke.mp3](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\.runtime\smoke\feishu-speech-smoke.mp3)
-- QQ: [qqbot-speech-smoke.wav](D:\AI\CodeX\Codex-Manager\tools\openclaw-audio-server-v2\.runtime\smoke\qqbot-speech-smoke.wav)
+- Feishu: `.runtime/smoke/feishu-speech-smoke.mp3`
+- QQ: `.runtime/smoke/qqbot-speech-smoke.wav`
 
 ## VM Cutover Steps
 
