@@ -1,0 +1,58 @@
+{
+  "messages": {
+    "tts": {
+      "provider": "openai",
+      "openai": {
+        "baseUrl": "http://192.168.126.1:19090",
+        "model": "cosyvoice-v3",
+        "voice": "preset:calm-narrator"
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "stt": {
+        "provider": "local_audio",
+        "model": "sensevoice-small"
+      },
+      "tts": {
+        "provider": "local_audio",
+        "model": "cosyvoice-v3",
+        "voice": "preset:calm-narrator"
+      },
+      "voicePolicy": {
+        "replyMode": "mirror-input",
+        "defaultVoice": "preset:calm-narrator",
+        "allowVoiceByDefault": true
+      },
+      "validationTarget": {
+        "responseFormat": "mp3",
+        "expectedArtifact": ".runtime/smoke/feishu-speech-smoke.mp3"
+      }
+    },
+    "qqbot": {
+      "stt": {
+        "provider": "local_audio",
+        "model": "sensevoice-small"
+      },
+      "tts": {
+        "provider": "local_audio",
+        "model": "cosyvoice-v3",
+        "voice": "preset:calm-narrator"
+      },
+      "voicePolicy": {
+        "replyMode": "mirror-input",
+        "defaultVoice": "preset:calm-narrator",
+        "allowVoiceByDefault": true
+      },
+      "audioFormatPolicy": {
+        "uploadDirectFormats": [".silk"]
+      },
+      "validationTarget": {
+        "responseFormat": "wav",
+        "expectedArtifact": ".runtime/smoke/qqbot-speech-smoke.wav",
+        "downstreamConversion": ".silk in OpenClaw channel layer"
+      }
+    }
+  }
+}

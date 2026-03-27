@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sensevoice-small",
+    "kind": "stt",
+    "owned_by": "openclaw-audio-server",
+    "label": "SenseVoice Small"
+  },
+  {
+    "id": "faster-whisper-small",
+    "kind": "stt",
+    "owned_by": "openclaw-audio-server",
+    "label": "Whisper Fallback Small"
+  },
+  {
+    "id": "cosyvoice-v3",
+    "kind": "tts",
+    "owned_by": "openclaw-audio-server",
+    "label": "CosyVoice 300M SFT"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "preset:calm-narrator",
+    "type": "preset",
+    "engine": "cosyvoice",
+    "engine_voice_ref": "cosyvoice/中文女",
+    "language": "zh",
+    "enabled": true,
+    "fallback_voice_id": "preset:warm-host"
+  },
+  {
+    "id": "preset:warm-host",
+    "type": "preset",
+    "engine": "cosyvoice",
+    "engine_voice_ref": "cosyvoice/粤语女",
+    "language": "zh",
+    "enabled": true,
+    "fallback_voice_id": "preset:calm-narrator"
+  },
+  {
+    "id": "preset:bright-story",
+    "type": "preset",
+    "engine": "cosyvoice",
+    "engine_voice_ref": "cosyvoice/英文女",
+    "language": "zh",
+    "enabled": true,
+    "fallback_voice_id": "preset:calm-narrator"
+  },
+  {
+    "id": "preset:soft-care",
+    "type": "preset",
+    "engine": "cosyvoice",
+    "engine_voice_ref": "cosyvoice/韩语女",
+    "language": "zh",
+    "enabled": true,
+    "fallback_voice_id": "preset:calm-narrator"
+  }
+]

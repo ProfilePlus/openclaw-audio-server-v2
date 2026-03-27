@@ -1,0 +1,6 @@
+# Base helper list for the standard SenseVoice/FunASR path.
+# On Windows + Python 3.14, prefer .\scripts\install_sensevoice_runtime.ps1
+# because editdistance currently requires local MSVC build tools.
+funasr
+modelscope
+huggingface_hub
